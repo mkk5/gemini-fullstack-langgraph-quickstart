@@ -15,13 +15,6 @@ class Configuration(BaseModel):
         },
     )
 
-    search_model: str = Field(
-        default="gemini-2.5-flash",
-        metadata={
-            "description": "The name of the Gemini model to use for Google Search grounding."
-        },
-    )
-
     reflection_model: str = Field(
         default="llama-3.3-70b-versatile",
         metadata={
@@ -34,6 +27,11 @@ class Configuration(BaseModel):
         metadata={
             "description": "The name of the language model to use for the agent's answer."
         },
+    )
+
+    local_docs_path: str = Field(
+        default="./docs",
+        metadata={"description": "Path to the directory containing local files to search."},
     )
 
     number_of_initial_queries: int = Field(

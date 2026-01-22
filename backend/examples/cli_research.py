@@ -8,6 +8,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the LangGraph research agent")
     parser.add_argument("question", help="Research question")
     parser.add_argument(
+        "--dir",
+        default="./docs",
+        help="Path to the directory containing documents",
+    )
+    parser.add_argument(
         "--initial-queries",
         type=int,
         default=3,
@@ -21,10 +26,16 @@ def main() -> None:
     )
     parser.add_argument(
         "--reasoning-model",
-        default="gemini-2.5-pro-preview-05-06",
+        default="llama-3.3-70b-versatile",
         help="Model for the final answer",
     )
     args = parser.parse_args()
+
+    config = {
+        "configurable": {
+            "local_docs_path": args.dir,
+        }
+    }
 
     state = {
         "messages": [HumanMessage(content=args.question)],
@@ -33,7 +44,7 @@ def main() -> None:
         "reasoning_model": args.reasoning_model,
     }
 
-    result = graph.invoke(state)
+    result = graph.invoke(state, config=config)
     messages = result.get("messages", [])
     if messages:
         print(messages[-1].content)
